@@ -2,6 +2,8 @@
 
 Transactional email for an app or automation, sent through the [Resend](https://resend.com) API, built the way production email needs to be: templates with HTML and plain-text parts, no duplicate sends when a job re-runs, sensible retries, signed bounce and complaint webhooks, and a suppression list so the app stops mailing addresses that bounced or complained.
 
+**Status:** built and tested against a local fake of the Resend API, and both n8n workflows ran on a real self-hosted n8n. No email has been sent through the real Resend service yet (no Resend account), so real API responses, webhook deliveries and inbox placement are not proven.
+
 It comes in two forms:
 
 - **A small Python package and CLI** (`resend_notifier`), plus a webhook receiver.
@@ -137,7 +139,7 @@ GitHub Actions runs the tests and the end-to-end demo on Python 3.9 and 3.12.
 
 ## Status
 
-Tested live on 4 November 2026 (no Resend account yet, so "Resend" in these runs is the local fake API):
+Tested on 4 November 2026 against the local fake Resend API (no Resend account yet):
 
 - 55 automated tests pass (Resend mocked with `responses`; Node for the n8n JavaScript); `ruff` is clean.
 - `scripts/demo_local.sh` run end to end on a Mac ([output](docs/demo-local-2026-11-04.txt)): the first send hit 429 (`Retry-After: 1`), waited 1.00 s, hit 503, backed off 0.84 s and succeeded on attempt 3; re-sending the same event reused the key and got the same email ID back with no new send; a correctly signed `email.bounced` webhook posted with `curl` got HTTP 200 and suppressed the address; tampered body, wrong secret and a 10 minute old timestamp each got HTTP 400; a later send to the bounced address was skipped without calling the API; a 2 email batch went out in one `/emails/batch` call.
