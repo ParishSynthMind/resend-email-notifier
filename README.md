@@ -1,5 +1,7 @@
 # Resend Email Notifier
 
+![Resend Email Notifier: request, suppression check, idempotent send, Resend API, signed events](media/preview.png)
+
 Transactional email for an app or automation, sent through the [Resend](https://resend.com) API, built the way production email needs to be: templates with HTML and plain-text parts, no duplicate sends when a job re-runs, sensible retries, signed bounce and complaint webhooks, and a suppression list so the app stops mailing addresses that bounced or complained.
 
 **Status:** built and tested against a local fake of the Resend API, and both n8n workflows ran on a real self-hosted n8n. No email has been sent through the real Resend service yet (no Resend account), so real API responses, webhook deliveries and inbox placement are not proven.
